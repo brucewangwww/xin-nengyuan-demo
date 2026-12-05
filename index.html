@@ -85,7 +85,7 @@ Q.makeSeeds = () => {
  ];
  return seed.map((a,i)=>({id:'QH-1205-'+a[0],alias:a[1],relationship:'家长',age:a[2],status:a[3],topic:a[4],problem:a[5],family:a[6],diagnosis:a[7],diagnosisDetail:a[8],meds:a[9],contactType:'手机',contact:i===0?'13800138000':'1390000'+String(1000+i),city:'青山市',preference:'线上视频',availability:'工作日晚上或周末下午',consent:true,assignee:i===1?'待分配':'林晓',createdAt:Date.now()-(i*2+1)*3600000,updatedAt:Date.now()-i*1800000,phoneVerified:a[3]>0,privacyConfirmed:a[3]>0,published:a[3]>0,summary:a[3]>0?`${a[2]<18?'未成年青少年':'青年'}，主要希望获得${a[4]}方面的支持。\n主要困扰：${i===1?'近期亲子沟通困难。':a[5]}\n家庭关系：${a[6]}\n精神科确诊情况：${a[7]==='no'?'未确诊':a[7]==='yes'?'已确诊（详见工作人员核实）':'不确定'}\n咨询偏好：线上视频；工作日晚上或周末下午。`:'',counselorId:a[3]>=2?'c1':null,tags:a[3]>=2?[...Q.counselors[0].tags]:[],appointment:a[3]>=3?{date:i===7?'2026-12-08':'2026-12-09',time:i===7?'20:00':'19:00',mode:'线上视频',duration:50}:null,changeRequest:null,cancelled:false,history:[{title:'求助信息已提交',text:'已收到求助信息，等待工作人员处理。',time:Date.now()-(i*2+1)*3600000},...(a[3]>0?[{title:'信息核实与脱敏已完成',text:'工作人员已电话核实，并确认用于匹配的脱敏摘要。',time:Date.now()-i*1800000}]:[])]}));
 };
-Q.state = {role:'applicant',staffView:'requests',applicantView:'progress',applicantId:'QH-1205-015',requests:Q.makeSeeds(),notifications:[],detailId:null,detailTab:'info',filter:'all',search:'',notificationFilter:'all'};
+Q.state = {role:'applicant',staffView:'requests',applicantView:'apply',applicantId:'QH-1205-015',requests:Q.makeSeeds(),notifications:[],detailId:null,detailTab:'info',filter:'all',search:'',notificationFilter:'all'};
 Q.currentApplicant = () => Q.state.requests.find(r=>r.id===Q.state.applicantId);
 Q.current = () => Q.state.requests.find(r=>r.id===Q.state.detailId);
 Q.addHistory = (r,title,text='') => {r.updatedAt=Date.now();r.history.push({title,text,time:Date.now()});};
@@ -338,7 +338,7 @@ Q.staff={
  case 'case':Q.state.detailId=el.dataset.id;Q.state.detailTab=el.dataset.tab||'info';Q.render();window.scrollTo({top:0});return true;
  case 'detail-tab':Q.state.detailTab=el.dataset.tab;Q.render();return true;
  case 'filter':Q.state.filter=el.dataset.filter;Q.state.detailId=null;Q.state.staffView='requests';Q.render();return true;
- case 'view-as-applicant':Q.state.applicantId=el.dataset.id;Q.state.applicantView='apply';Q.setRole('applicant');return true;
+ case 'view-as-applicant':Q.state.applicantId=el.dataset.id;Q.state.applicantView='progress';Q.setRole('applicant');return true;
  case 'notification-filter':Q.state.notificationFilter=el.dataset.filter;Q.render();return true;
  case 'read-all':Q.state.notifications.forEach(n=>n.read=true);Q.render();Q.toast('消息已全部标为已读');return true;
  case 'message-case':{const n=Q.state.notifications.find(n=>n.id===el.dataset.notification);if(n)n.read=true;Q.state.detailId=el.dataset.id;Q.state.detailTab=get(el.dataset.id)?.status===0?'info':'match';Q.render();return true;}
