@@ -338,7 +338,7 @@ Q.staff={
  case 'case':Q.state.detailId=el.dataset.id;Q.state.detailTab=el.dataset.tab||'info';Q.render();window.scrollTo({top:0});return true;
  case 'detail-tab':Q.state.detailTab=el.dataset.tab;Q.render();return true;
  case 'filter':Q.state.filter=el.dataset.filter;Q.state.detailId=null;Q.state.staffView='requests';Q.render();return true;
- case 'view-as-applicant':Q.state.applicantId=el.dataset.id;Q.state.applicantView='progress';Q.setRole('applicant');return true;
+ case 'view-as-applicant':Q.state.applicantId=el.dataset.id;Q.state.applicantView='apply';Q.setRole('applicant');return true;
  case 'notification-filter':Q.state.notificationFilter=el.dataset.filter;Q.render();return true;
  case 'read-all':Q.state.notifications.forEach(n=>n.read=true);Q.render();Q.toast('消息已全部标为已读');return true;
  case 'message-case':{const n=Q.state.notifications.find(n=>n.id===el.dataset.notification);if(n)n.read=true;Q.state.detailId=el.dataset.id;Q.state.detailTab=get(el.dataset.id)?.status===0?'info':'match';Q.render();return true;}
